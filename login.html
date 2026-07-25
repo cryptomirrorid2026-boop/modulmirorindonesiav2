@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MIRROR INDONESIAmind</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-header {
+            margin-bottom: 40px;
+        }
+        .login-header .logo {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .form-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 14px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .login-footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .login-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-blob" style="top: 20%; left: 30%;"></div>
+    <div class="glow-blob" style="bottom: 10%; right: 20%; background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 70%);"></div>
+
+    <div class="login-page">
+        <div class="login-box glass-card">
+            <div class="login-header">
+                <div class="logo"><img src="logo.jpg" style="height:40px; vertical-align:middle; margin-right:10px; border-radius:4px;" alt="Logo"><span class="gradient-text">MIRROR</span> INDONESIA</div>
+                <p>Selamat datang kembali, Trader!</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="nama@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-full" style="margin-top: 10px;">Masuk Sekarang</button>
+            </form>
+            <div class="login-footer">
+                Belum punya akun? <a href="index.html#pricing">Daftar di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Redirect to academy page
+            window.location.href = 'academy.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRROR INDONESIA | Exclusive Identity</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #bc13fe;
+            --secondary: #00f5ff;
+            --bg-dark: #020202;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --rank-color: #bc13fe;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        
+        body {
+            background: var(--bg-dark);
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Particles Background */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: var(--rank-color);
+            filter: blur(150px);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: moveOrb 20s infinite alternate;
+        }
+
+        @keyframes moveOrb {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* Holographic Card */
+        .profile-card {
+            width: 950px;
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 60px;
+            display: flex;
+            gap: 60px;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.9) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 40px;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Left Side: Avatar & Rank */
+        .rank-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--glass-border);
+            padding-right: 60px;
+        }
+
+        .badge-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-bottom: 30px;
+        }
+
+        .badge-glow {
+            position: absolute;
+            inset: 0;
+            background: var(--rank-color);
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        .badge-main {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.02);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .badge-main i {
+            font-size: 8rem;
+            color: var(--rank-color);
+            filter: drop-shadow(0 0 15px var(--rank-color));
+            animation: floatIcon 4s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            from { transform: scale(0.9); opacity: 0.2; }
+            to { transform: scale(1.1); opacity: 0.4; }
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .rank-name {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--rank-color);
+            text-shadow: 0 0 20px rgba(var(--rank-color-rgb), 0.5);
+            margin-bottom: 10px;
+        }
+
+        .rank-desc { color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* Right Side: Details */
+        .details-section {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .user-header h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 5px; line-height: 1; }
+        .user-header p { color: var(--secondary); font-weight: 600; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+        .stat-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-5px); border-color: var(--secondary); }
+        
+        .stat-card h4 { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+        .stat-card p { font-size: 1.6rem; font-weight: 800; }
+
+        .progress-container {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 30px;
+        }
+
+        .progress-label { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 700; }
+        .progress-track { height: 10px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); box-shadow: 0 0 20px var(--primary); transition: 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .back-link {
+            position: absolute;
+            top: -60px; left: 0;
+            color: #fff; text-decoration: none; font-weight: 600;
+            display: flex; align-items: center; gap: 10px;
+            opacity: 0.6; transition: 0.3s;
+        }
+        .back-link:hover { opacity: 1; transform: translateX(-5px); color: var(--secondary); }
+
+        @media (max-width: 900px) {
+            .profile-card { width: 95%; flex-direction: column; padding: 40px; margin-top: 50px; }
+            .rank-section { border-right: none; border-bottom: 1px solid var(--glass-border); padding-right: 0; padding-bottom: 40px; }
+            .user-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles"><div class="glow-orb"></div></div>
+
+    <div class="profile-card">
+        <a href="academy.html" class="back-link"><i class="fas fa-arrow-left"></i> BACK TO ACADEMY</a>
+        
+        <div class="rank-section">
+            <div class="badge-wrapper">
+                <div class="badge-glow"></div>
+                <div class="badge-main">
+                    <i id="rankIcon" class="fas fa-crown"></i>
+                </div>
+            </div>
+            <div id="rankName" class="rank-name">Elite</div>
+            <div class="rank-desc">MIRROR INDONESIA VERIFIED IDENTITY</div>
+        </div>
+
+        <div class="details-section">
+            <div class="user-header">
+                <h1 id="userName">User</h1>
+                <p><i class="fas fa-fingerprint"></i> <span id="userId">ID: ---</span></p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <h4>Total Assets</h4>
+                    <p id="totalSpend">Rp 0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Subscription</h4>
+                    <p id="activeStatus">Checking...</p>
+                    <span id="expiryDate" style="font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 5px;"></span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Academy Mastery</span>
+                    <span id="progressPercent" style="color: var(--secondary);">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <p id="progressStats" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 12px; font-weight: 600;">0 / 0 MODULES COMPLETED</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadProfile() {
+            try {
+                const res = await fetch('/api/user/profile');
+                const data = await res.json();
+
+                if (data.error) return window.location.href = 'login.html';
+
+                // Data Binding
+                document.getElementById('userName').innerText = data.username;
+                document.getElementById('userId').innerText = `ID: ${data.userId || 'MIRROR INDONESIA-01'}`;
+                document.getElementById('totalSpend').innerText = `Rp ${data.totalSpend.toLocaleString('id-ID')}`;
+                document.getElementById('activeStatus').innerText = data.activeStatus;
+                
+                // Progress
+                document.getElementById('progressPercent').innerText = `${data.progress}%`;
+                document.getElementById('progressBar').style.width = `${data.progress}%`;
+                document.getElementById('progressStats').innerText = `${data.completed} / ${data.total} MODULES COMPLETED`;
+
+                // Rank UI
+                const rankName = document.getElementById('rankName');
+                const rankIcon = document.getElementById('rankIcon');
+                rankName.innerText = data.rank;
+                rankName.style.color = data.rankColor;
+                document.documentElement.style.setProperty('--rank-color', data.rankColor);
+
+                if (data.rank === 'DIAMOND') rankIcon.className = 'fas fa-gem';
+                else if (data.rank === 'GOLD') rankIcon.className = 'fas fa-crown';
+                else if (data.rank === 'SILVER') rankIcon.className = 'fas fa-shield-alt';
+                else rankIcon.className = 'fas fa-award';
+
+                // Expiry / Lifetime Logic
+                if (data.activeStatus === 'Lifetime Elite') {
+                    document.getElementById('activeStatus').style.color = '#FFD166';
+                    document.getElementById('expiryDate').innerText = 'Access never expires';
+                } else if (data.expiry) {
+                    const dateStr = new Date(data.expiry).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                    document.getElementById('expiryDate').innerText = `Expires on ${dateStr}`;
+                }
+
+            } catch (e) { console.error(e); }
+        }
+
+        window.addEventListener('load', loadProfile);
+    </script>
+</body>
+</html>
