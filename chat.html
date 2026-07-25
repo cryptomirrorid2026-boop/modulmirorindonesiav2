@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIRROR INDONESIA | Live Support</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #020617;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 500px;
+      height: 80vh;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chat-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(30, 41, 59, 0.4);
+      border-radius: 24px 24px 0 0;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .admin-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .admin-info h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .admin-status {
+      font-size: 12px;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    #chat-messages {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.1) transparent;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+      word-break: break-word;
+    }
+
+    .message img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 8px;
+      display: block;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .message img:hover {
+      filter: brightness(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.admin {
+      align-self: flex-start;
+      background: #1e293b;
+      color: #e2e8f0;
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+    }
+
+    .chat-input-area {
+      padding: 12px 24px 24px;
+      background: rgba(30, 41, 59, 0.4);
+      border-radius: 0 0 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reply-preview-container {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      animation: slideInUp 0.3s ease;
+      border-left: 4px solid #3b82f6;
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .reply-content { flex: 1; overflow: hidden; }
+    .reply-sender-name { font-size: 12px; font-weight: 700; color: #3b82f6; display: block; margin-bottom: 2px; }
+    .reply-message-text { font-size: 13px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+    .cancel-reply-btn { background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 20px; }
+
+    /* Reply Bubble in Chat */
+    .message-reply-quote {
+      background: rgba(0,0,0,0.2);
+      border-left: 3px solid #3b82f6;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .reply-quote-sender { font-weight: 700; color: #3b82f6; display: block; margin-bottom: 2px; }
+
+    /* Swipe to Reply Simulation */
+    .message {
+      cursor: grab;
+      touch-action: pan-y;
+      transition: transform 0.1s;
+    }
+    .message:active { cursor: grabbing; }
+
+    .input-wrapper {
+      display: flex;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: 0.3s;
+      align-items: center;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      font-family: inherit;
+      outline: none;
+      font-size: 14px;
+      padding: 0 10px;
+    }
+
+    .action-btn {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.05);
+      border: none;
+      border-radius: 12px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 18px;
+    }
+
+    .action-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .send-btn {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .send-btn:hover {
+      background: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .proof-upload-btn {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #10b981;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+
+    .proof-upload-btn:hover {
+      background: #10b981;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .proof-upload-btn i {
+      font-size: 16px;
+    }
+
+    .bg-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="admin-profile">
+        <div class="admin-avatar">
+          <i class='bx bx-support'></i>
+        </div>
+        <div class="admin-info">
+          <h3>Mirror Indonesia Support AI</h3>
+          <div class="admin-status" id="admin-status-indicator">
+            <div class="status-dot"></div>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="proof-upload-btn" id="proof-upload-btn">
+          <i class='bx bx-receipt'></i> Kirim Bukti
+        </button>
+      </div>
+    </div>
+
+    <div id="chat-messages">
+      <div class="message admin">
+        Selamat datang di Mirror Indonesia Support. Bagaimana kami dapat membantu Anda hari ini?
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div id="reply-preview" class="reply-preview-container" style="display: none;">
+        <div class="reply-border"></div>
+        <div class="reply-content">
+          <span id="reply-sender" class="reply-sender-name">Admin</span>
+          <p id="reply-text" class="reply-message-text">Pesan yang dibalas...</p>
+        </div>
+        <button id="cancel-reply" class="cancel-reply-btn"><i class='bx bx-x'></i></button>
+      </div>
+      <div class="input-wrapper">
+        <button class="action-btn" id="attach-btn">
+          <i class='bx bx-plus'></i>
+        </button>
+        <input type="file" id="file-input" style="display: none;" accept="image/*">
+        <input type="text" id="message-input" placeholder="Ketik pesan Anda..." autocomplete="off">
+        <button class="action-btn send-btn" id="send-btn">
+          <i class='bx bxs-send'></i>
+        </button>
+      </div>
+      <input type="file" id="proof-file-input" style="display: none;" accept="image/*">
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const userId = urlParams.get('id');
+    const userName = urlParams.get('name') || 'User';
+
+    if (!userId) {
+      alert('Akses tidak valid. Silakan gunakan link dari Bot.');
+      window.location.href = 'https://discord.com';
+    }
+
+    // ── REPLY SYSTEM ────────────────────────────────────
+    let replyTo = null;
+    const replyPreview = document.getElementById('reply-preview');
+    const replySender = document.getElementById('reply-sender');
+    const replyText = document.getElementById('reply-text');
+    const cancelReplyBtn = document.getElementById('cancel-reply');
+
+    function setReplyMode(messageText, sender) {
+      replyTo = { text: messageText, sender: sender };
+      replySender.innerText = sender === 'admin' ? 'Support' : 'Anda';
+      replyText.innerText = messageText.startsWith('[IMAGE]') ? '📷 Gambar' : messageText;
+      replyPreview.style.display = 'flex';
+      input.focus();
+    }
+
+    cancelReplyBtn.addEventListener('click', () => {
+      replyTo = null;
+      replyPreview.style.display = 'none';
+    });
+
+    // ── PROOF UPLOAD SYSTEM ─────────────────────────────
+    const proofBtn = document.getElementById('proof-upload-btn');
+    const proofFileInput = document.getElementById('proof-file-input');
+
+    proofBtn.addEventListener('click', () => proofFileInput.click());
+
+    proofFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        const base64 = event.target.result;
+        proofBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Mengirim...";
+        proofBtn.disabled = true;
+
+        try {
+          const res = await fetch('/api/support/upload-proof', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId,
+              username: userName,
+              image: base64,
+              fileName: file.name
+            })
+          }).then(r => r.json());
+
+          if (res.success) {
+            alert('✅ Bukti pembayaran berhasil dikirim! Silakan tunggu admin memproses pesanan Anda.');
+          } else {
+            alert('❌ Gagal: ' + (res.error || 'Terjadi kesalahan'));
+          }
+        } catch (err) {
+          alert('❌ Error: Gagal terhubung ke server');
+        } finally {
+          proofBtn.innerHTML = "<i class='bx bx-receipt'></i> Kirim Bukti";
+          proofBtn.disabled = false;
+          proofFileInput.value = '';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ── CHAT ENGINE ─────────────────────────────────────
+    const messagesContainer = document.getElementById('chat-messages');
+    const input = document.getElementById('message-input');
+    const sendBtn = document.getElementById('send-btn');
+    const fileInput = document.getElementById('file-input');
+    const attachBtn = document.getElementById('attach-btn');
+    const notifSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3');
+
+    let displayedMessageIds = new Set();
+
+    // 1. Load History & Poll Fallback
+    async function loadHistory() {
+      try {
+        const res = await fetch(`/api/support/history?userId=${userId}`).then(r => r.json());
+        if (res.success) {
+          res.data.forEach(msg => {
+            const msgKey = `${msg.sender}_${msg.message}_${msg.timestamp}`;
+            if (!displayedMessageIds.has(msgKey)) {
+              addMessage(msg.message, msg.sender);
+              displayedMessageIds.add(msgKey);
+              if (msg.sender === 'admin') try { notifSound.play(); } catch(e) {}
+            }
+          });
+        }
+      } catch(e) { console.error('Load Error', e); }
+    }
+
+    // 2. Real-time SSE
+    let eventSource;
+    function connectSSE() {
+      if (eventSource) eventSource.close();
+      eventSource = new EventSource('/api/support/stream');
+      const onMessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.userId === userId) {
+            const msgKey = `${data.sender}_${data.message}_${data.timestamp}`;
+            if (!displayedMessageIds.has(msgKey)) {
+              addMessage(data.message, data.sender);
+              displayedMessageIds.add(msgKey);
+              if (data.sender === 'admin') try { notifSound.play(); } catch(e) {}
+            }
+          }
+        } catch(e) {}
+      };
+      eventSource.addEventListener('chat', onMessage);
+      eventSource.addEventListener('message', onMessage);
+      eventSource.onerror = () => setTimeout(connectSSE, 3000);
+    }
+
+    function addMessage(text, side) {
+      const div = document.createElement('div');
+      div.className = `message ${side}`;
+      
+      // Parse Reply Meta if exists (format: [REPLY:sender:text] actualMessage)
+      let actualContent = text;
+      if (text.startsWith('[REPLY:')) {
+        const match = text.match(/^\[REPLY:([^:]+):([^\]]+)\] (.*)$/);
+        if (match) {
+          const [_, rSender, rText, rReal] = match;
+          const quote = document.createElement('div');
+          quote.className = 'message-reply-quote';
+          quote.innerHTML = `<span class="reply-quote-sender">${rSender === 'admin' ? 'Support' : 'Anda'}</span>${rText.startsWith('[IMAGE]') ? '📷 Gambar' : rText}`;
+          div.appendChild(quote);
+          actualContent = rReal;
+        }
+      }
+
+      if (actualContent.startsWith('[IMAGE] ')) {
+        const url = actualContent.replace('[IMAGE] ', '');
+        const img = document.createElement('img');
+        img.src = url;
+        img.onclick = () => window.open(url, '_blank');
+        div.appendChild(img);
+      } else {
+        const textSpan = document.createElement('span');
+        textSpan.innerText = actualContent;
+        div.appendChild(textSpan);
+      }
+      
+      // Swipe Logic
+      let startX = 0;
+      div.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, {passive: true});
+      div.addEventListener('touchmove', (e) => {
+        const diff = startX - e.touches[0].clientX;
+        if (diff > 50) { // Swipe Left
+           div.style.transform = `translateX(-${Math.min(diff, 100)}px)`;
+        }
+      }, {passive: true});
+      div.addEventListener('touchend', (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        div.style.transform = '';
+        if (diff > 70) {
+           setReplyMode(actualContent, side);
+        }
+      });
+      // Desktop Double Click to Reply
+      div.addEventListener('dblclick', () => setReplyMode(actualContent, side));
+
+      messagesContainer.appendChild(div);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    async function sendMessage(overrideText) {
+      let text = overrideText || input.value.trim();
+      if (!text) return;
+      
+      // Add Reply Meta to text if in reply mode
+      if (replyTo) {
+        text = `[REPLY:${replyTo.sender}:${replyTo.text}] ${text}`;
+        replyTo = null;
+        replyPreview.style.display = 'none';
+      }
+
+      if (!overrideText) input.value = '';
+
+      try {
+        await fetch('/api/support/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, username: userName, message: text, sender: 'user' })
+        });
+      } catch (e) { console.error('Send Error', e); }
+    }
+
+    // Check admin status
+    async function checkStatus() {
+      try {
+        const res = await fetch('/api/admin-status').then(r => r.json());
+        const indicator = document.getElementById('admin-status-indicator');
+        if (res.success && indicator) {
+           const isOnline = res.status === 'online';
+           indicator.querySelector('span').innerText = isOnline ? 'Online' : 'Offline';
+           indicator.querySelector('.status-dot').style.background = isOnline ? '#10b981' : '#ef4444';
+           indicator.querySelector('.status-dot').style.boxShadow = isOnline ? '0 0 10px #10b981' : '0 0 10px #ef4444';
+        }
+      } catch(e) {}
+    }
+
+    // ── INITIALIZE ──────────────────────────────────────
+    loadHistory();
+    connectSSE();
+    setInterval(loadHistory, 3000); // Poll every 3s
+    setInterval(checkStatus, 10000);
+    checkStatus();
+
+    // ── EVENTS ──────────────────────────────────────────
+    sendBtn.addEventListener('click', () => sendMessage());
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    attachBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        try {
+          const res = await fetch('/api/chats/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: event.target.result, fileName: file.name })
+          }).then(r => r.json());
+          if (res.success) sendMessage(`[IMAGE] ${res.url}`);
+        } catch (e) {}
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+  </script>
+</body>
+</html>
